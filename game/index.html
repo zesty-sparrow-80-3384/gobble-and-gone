@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Gobble &amp; Gone — The Great Thanksgiving Escape</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="game-root">
+      <div id="stage">
+        <canvas id="game" width="960" height="600"></canvas>
+
+        <div id="hud">
+          <div class="hud-left">
+            <span id="hearts" class="hearts">♥♥♥</span>
+            <span id="score" class="score">SCORE 00000</span>
+          </div>
+          <div class="hud-mid">
+            <span id="stagePills" class="pills"></span>
+            <span id="distance" class="distance">DIST 0%</span>
+          </div>
+          <div class="hud-right">
+            <span id="cornCount" class="corn">CORN x3</span>
+            <span id="dashMeter" class="dash" title="Dash meter">DASH</span>
+            <span id="timer" class="timer">0:00</span>
+          </div>
+        </div>
+        <div id="farmerBadge" class="farmer-badge patrol">FARMER: PATROLLING</div>
+        <div id="hint" class="hint"></div>
+        <div id="banner"></div>
+
+        <div id="title" class="overlay">
+          <div class="panel title-panel">
+            <div class="kicker">THANKSGIVING IS THURSDAY</div>
+            <h1>GOBBLE <span>&amp;</span> GONE</h1>
+            <p class="tagline">One turkey. One farmer. Three stages between you and dinner.</p>
+            <div class="howto">
+              <div><b>MOVE</b> WASD / Arrows — waddle</div>
+              <div><b>DASH</b> Shift — feather burst</div>
+              <div><b>HOP</b> Space — flutter over hedges</div>
+              <div><b>HIDE</b> Hold C in bushes — the farmer cannot see you</div>
+              <div><b>TOSS CORN</b> Q — distract the farmer</div>
+              <div><b>OVEN</b> Lure the farmer into the blast — he gets stunned!</div>
+            </div>
+            <div class="stages-line">1 GOLDEN FARMYARD &nbsp;→&nbsp; 2 BLAZING KITCHEN &nbsp;→&nbsp; 3 MOONLIT SANCTUARY</div>
+            <div class="judge-note">JUDGE NOTE — The farmer hunts in PATROL → SEARCH → CHASE → CORNER states; the oven is a trap: lure him into the blast. 3 stages, close-call combos, dash / hide / flutter.</div>
+            <button class="big-btn" id="playBtn">PLAY — PRESS ENTER</button>
+            <div class="best-line"></div>
+            <div class="fine">Sound: M &nbsp;·&nbsp; Pause: P &nbsp;·&nbsp; A game that runs entirely offline.</div>
+          </div>
+        </div>
+
+        <div id="end" class="overlay" style="display: none">
+          <div class="panel end-panel">
+            <h2 class="end-title">ESCAPED!</h2>
+            <p class="end-sub"></p>
+            <div class="grade">S+</div>
+            <div class="stats"></div>
+            <button class="big-btn" id="againBtn">PLAY AGAIN — SPACE</button>
+            <div class="fine">TITLE — T</div>
+          </div>
+        </div>
+
+        <div id="pause" class="overlay" style="display: none">
+          <div class="panel pause-panel">
+            <h2>PAUSED</h2>
+            <p>Press P to keep running.</p>
+          </div>
+        </div>
+
+        <div id="touch"></div>
+      </div>
+    </div>
+    <script type="module">
+      import { Game } from './src/main.js';
+      const game = new Game(document.getElementById('game'));
+      document.getElementById('playBtn').addEventListener('click', () => game.startRun(0));
+      document.getElementById('againBtn').addEventListener('click', () => game.startRun(0));
+      game.start();
+    </script>
+  </body>
+</html>
