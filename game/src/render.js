@@ -227,34 +227,44 @@ function drawOven(ctx, oven, time) {
 
 function drawKnife(ctx, knife, time) {
   const tip = knife.tip();
+  // A faint red arc traces the blade's sweep, so the danger reads
+  // before the knife arrives (anticipation, not a surprise).
+  ctx.strokeStyle = 'rgba(214, 48, 32, 0.16)';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([6, 6]);
+  ctx.beginPath();
+  ctx.arc(knife.px, knife.py, CONFIG.knifeLength, Math.PI / 2 - CONFIG.knifeArc, Math.PI / 2 + CONFIG.knifeArc);
+  ctx.stroke();
+  ctx.setLineDash([]);
   // Rope from the pivot.
   ctx.strokeStyle = '#8a6a3a';
-  ctx.lineWidth = 3;
+  ctx.lineWidth = 4;
   ctx.beginPath();
   ctx.moveTo(knife.px, knife.py);
   ctx.lineTo(tip.x, tip.y);
   ctx.stroke();
-  // The carving knife: a long silver blade with a dark handle.
+  // The carving knife: a long silver blade with a dark handle, drawn
+  // big enough to read at contact-sheet size.
   const ang = Math.atan2(tip.y - knife.py, tip.x - knife.px);
   ctx.save();
   ctx.translate(tip.x, tip.y);
   ctx.rotate(ang);
   ctx.fillStyle = '#dfe3ea';
   ctx.beginPath();
-  ctx.moveTo(-6, -5);
-  ctx.lineTo(26, -2);
-  ctx.lineTo(34, 0);
-  ctx.lineTo(26, 2);
-  ctx.lineTo(-6, 5);
+  ctx.moveTo(-8, -9);
+  ctx.lineTo(40, -4);
+  ctx.lineTo(54, 0);
+  ctx.lineTo(40, 4);
+  ctx.lineTo(-8, 9);
   ctx.closePath();
   ctx.fill();
   ctx.fillStyle = '#4a2f1d';
-  ctx.fillRect(-20, -5, 15, 10);
+  ctx.fillRect(-26, -8, 18, 16);
   ctx.restore();
   // A glint that sweeps with the blade.
   ctx.fillStyle = 'rgba(255,255,255,0.7)';
   ctx.beginPath();
-  ctx.arc(tip.x, tip.y, 3, 0, Math.PI * 2);
+  ctx.arc(tip.x, tip.y, 5, 0, Math.PI * 2);
   ctx.fill();
 }
 
@@ -464,7 +474,9 @@ function drawTurkey(ctx, turkey, time) {
   ctx.fill();
   ctx.save();
   ctx.translate(x, y - hop);
-  ctx.scale(1, crouch);
+  // Drawn 1.25x so the hero reads at contact-sheet size; the collision
+  // radius in config.js stays 15, so this changes no gameplay.
+  ctx.scale(1.25, 1.25 * crouch);
   // Tail fan: layered feathers fanning behind the body.
   const tailAngle = turkey.face + Math.PI;
   for (let i = -2; i <= 2; i++) {
@@ -522,10 +534,13 @@ function drawTurkey(ctx, turkey, time) {
   // Hidden marker: a little "shhh" leaf when concealed.
   ctx.restore();
   if (turkey.hidden) {
-    ctx.fillStyle = '#7fb069';
     ctx.font = 'bold 12px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('HIDDEN', x, y - 30);
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = 'rgba(40,20,5,0.85)';
+    ctx.strokeText('HIDDEN', x, y - 36);
+    ctx.fillStyle = '#7fb069';
+    ctx.fillText('HIDDEN', x, y - 36);
   }
 }
 

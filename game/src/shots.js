@@ -3,6 +3,7 @@
 // kit's starter does with shots.json: each staged state is a real render
 // of the game's own code, never an edited or borrowed image. Without a
 // ?shot param the game starts normally on the title screen.
+import { CONFIG } from './config.js';
 import { makeRng } from './utils.js';
 
 export function applyShot(game, params) {
@@ -26,7 +27,7 @@ export function applyShot(game, params) {
       // from the right, the oven glowing at the left, the knife swinging
       // above — far enough apart (about 300 px) that the live game cannot
       // catch the turkey before the screenshot lands.
-      t.x = 400;
+      t.x = 440;
       t.y = 300;
       t.face = 0;
       t.dashTimer = 0.12;
@@ -40,24 +41,33 @@ export function applyShot(game, params) {
       game.score = 2480;
       game.closeCalls = 3;
       game.combo = 2;
-      game.oven.phase = 'heat';
-      game.oven.timer = 0.9;
+      // Blast from the start so the cover always shows the flames; the
+      // turkey starts just east of the blast zone (and dashes farther
+      // east), so the staged frame keeps all three hearts.
+      game.oven.phase = 'blast';
+      game.oven.timer = 3;
       game.addText(t.x, t.y - 30, 'CLOSE CALL! +200', '#ffd76a', 20);
       game.addText(430, 300, '+25', '#fff', 15);
     } else {
-      t.x = 420;
-      t.y = 300;
+      // The turkey hides in a real bush (row 6, col 8), so the game
+      // itself marks it HIDDEN — the old staging put it on a wall tile.
+      // The farmer searches the bush, walking toward where he last
+      // heard feathers, about 190 px away so he cannot reach the
+      // turkey before the screenshot lands.
+      t.x = 340;
+      t.y = 260;
       t.face = 0;
-      f.x = 300;
-      f.y = 240;
-      f.face = 0.5;
+      f.x = 180;
+      f.y = 160;
+      f.face = 0.56;
       f.state = 'SEARCH';
       f.suspicion = 0.6;
+      f.searchTimer = CONFIG.searchTime;
+      f.lastSeen = { x: 340, y: 260 };
       f.line = 'Hmm?! Feathers...';
       f.lineTimer = 99;
       game.score = 1240;
       game.closeCalls = 1;
-      game.addText(t.x, t.y - 30, 'HIDDEN', '#7fb069', 15);
       t.hidden = true;
       t.onCover = true;
     }
